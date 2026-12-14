@@ -1,27 +1,17 @@
-# Game-Theoretic Interaction Between Human and Autonomous Vehicles
+# Game Theory (ECE 5644)
 
-**ECE 5644 Game Theory for Communication Networks · Final project · Ethan Kao**
+## Final project: human drivers vs. self-driving cars as a game
 
-Autonomous vehicles usually treat nearby human drivers as passive obstacles. Real drivers are strategic, varied, and sometimes aggressive. This project models a human driver and an autonomous vehicle (AV) as players in a **noncooperative, finite-horizon dynamic game**. The AV picks its acceleration online, balancing safety and progress.
+Most autonomous driving stacks treat other cars like moving obstacles. Real drivers react to you, and some of them are aggressive. In this paper I set up the interaction between a human driver and an autonomous vehicle as a dynamic noncooperative game. The AV re-solves the game at every time step to pick its acceleration.
 
-## Approach
+- I compared two setups:
+  - Stackelberg: the human leads and the AV best-responds.
+  - Nash: both act at the same time.
+- The payoff weighs progress, comfort and collision avoidance. Safety constraints are built into the model.
+- The AV keeps an estimate of how aggressive the human is and adjusts its own weights based on that.
 
-- **Two solution concepts:**
-  - **Stackelberg equilibrium:** the human leads and the AV plays a best response.
-  - **Nash equilibrium:** both players act simultaneously.
-- **Model:**
-  - Discrete-time vehicle dynamics with explicit safety constraints
-  - A multi-objective payoff for progress, comfort and collision avoidance
-- **Learning in games:** an online *aggressiveness estimator* infers how aggressive the human is and adjusts the AV's payoff weights.
-- **Receding-horizon control:** the game is re-solved at every time step.
+In the car-following tests, Stackelberg kept a bigger gap when the human drove aggressively. Nash was more efficient but cut the safety margin closer.
 
-## Findings
+The paper is in `Final Project/`. The papers I based it on are in `Project article/`.
 
-- **Stackelberg control** keeps a **larger minimum following distance** when the human drives aggressively.
-- **Nash control** is more efficient, but with smaller safety margins.
-
-📄 Paper: [`Final Project/`](Final%20Project) · Literature: [`Project article/`](Project%20article)
-
-## Also in this repo
-
-Homework 1–5: Nash equilibria, mixed strategies, Stackelberg games, auctions, matching and coalitional games.
+The `HW 1` to `HW 5` folders have the homework.
